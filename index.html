@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b35">
+<title>A little winter magic</title>
+<style>
+:root{--night:#172b35;--deep:#203943;--cream:#fffaf0;--gold:#e9cf98;--mint:#c8ddd3;--rose:#e8c9c4;--ink:#33474a;--green:#718f7d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#36535c 0%,#203943 38%,#142832 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flake{position:absolute;top:-12vh;color:#fff;opacity:.65;animation:fall linear infinite;text-shadow:0 0 12px #fff}
+@keyframes fall{to{transform:translate3d(35px,115vh,0) rotate(360deg)}}
+main{position:relative;z-index:1;width:min(960px,calc(100% - 28px));margin:0 auto;padding:30px 0 52px}
+.hero{text-align:center;padding:22px 14px 26px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px/1.5 Arial,sans-serif;color:var(--gold)}
+h1{font-weight:normal;font-size:clamp(42px,8vw,76px);line-height:.98;margin:16px 0 10px;color:#fff6e6;text-shadow:0 4px 28px #d5c18b55}
+.subtitle{font-size:clamp(16px,3vw,20px);color:#e2e8df;margin:0 auto;max-width:620px;line-height:1.55}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:22px auto 0}
+.ornament:before,.ornament:after{content:"";height:1px;width:62px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:rotate(180deg)}
+.intro{max-width:690px;margin:0 auto 25px;text-align:center;color:#e4e6dc;font-size:16px;line-height:1.7}
+.board-wrap{position:relative;padding:clamp(12px,3vw,24px);border:1px solid #e9cf9866;border-radius:26px;background:linear-gradient(145deg,#fffaf0f5,#f4eadcf2);box-shadow:0 22px 70px #08171d88;color:var(--ink)}
+.board-wrap:before,.board-wrap:after{content:"✧";position:absolute;color:#b58d57;font-size:25px;top:10px}
+.board-wrap:before{left:15px}.board-wrap:after{right:15px}
+.board-title{text-align:center;color:#6b8176;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:4px 0 17px;font-family:Arial,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;min-height:205px;border:1px solid #d9d4c5;border-radius:15px;background:#fffdf8;padding:16px 12px 13px;color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px #52675b20}
+.tile.done{background:#e8efe7;border:1.5px solid #8da99a;box-shadow:inset 0 0 0 2px #fff}
+.tile.done .task{color:#607a69}
+.icon{font-size:32px;line-height:1.2;filter:drop-shadow(0 3px 3px #8d795222);margin-bottom:8px}
+.task{font-size:clamp(13px,2vw,16px);line-height:1.35;max-width:220px;min-height:42px}
+.hint{font:10px Arial,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:#9a8b76;margin:7px 0 10px}
+.tile-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto}
+.small-btn,.complete-btn,.reset,.qr-row button{border:0;cursor:pointer;font-family:Arial,sans-serif}
+.small-btn{border:1px solid #c9b991;background:#f8f1e4;color:#5a6c61;border-radius:18px;padding:7px 10px;font-size:11px}
+.complete-btn{background:#e8eee6;color:#536d61;border:1px solid #aebfae;border-radius:18px;padding:7px 11px;font-size:11px}
+.tile.done .complete-btn{background:#6f927d;color:white;border-color:#6f927d}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b78e58;outline-offset:3px}
+.progress-area{padding:21px 5px 5px}
+.progress-line{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#536d61;font:13px Arial,sans-serif;margin-bottom:9px}
+.track{height:9px;border-radius:20px;background:#dedfd4;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#9bb9a7,#6f927d);border-radius:20px;transition:width .35s ease}
+.progress-note{text-align:center;color:#8b8877;font-size:13px;margin:12px 0 0}
+.finish{display:none;margin:20px auto 0;padding:24px 18px;text-align:center;border-radius:18px;background:linear-gradient(135deg,#f8edda,#e8eee5);color:#536b60;animation:appear .6s ease both}
+.finish.show{display:block}
+.finish h2{font-weight:normal;font-size:clamp(25px,5vw,36px);margin:5px 0 10px;color:#6b8176}
+.finish p{line-height:1.7;margin:0 auto;max-width:650px}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bottom{text-align:center;padding:25px 10px 0;color:#d4dcd3}
+.bottom .star{font-size:23px;color:var(--gold)}
+.bottom p{font-size:15px;line-height:1.6;margin:7px auto;max-width:520px}
+.reset{display:block;margin:18px auto 0;background:transparent;border:1px solid #d6c69e88;color:#e8dfc9;border-radius:30px;padding:9px 16px;font-size:12px}
+.qr-panel{margin:28px auto 0;max-width:560px;padding:17px;border:1px solid #e9cf9844;border-radius:16px;background:#ffffff0b;text-align:center}
+.qr-panel summary{cursor:pointer;color:#e8dfc9;font:13px Arial,sans-serif;letter-spacing:.04em}
+.qr-panel p{font:12px/1.6 Arial,sans-serif;color:#cbd6d0}
+.qr-row{display:flex;gap:8px;margin-top:12px}
+.qr-row input{min-width:0;flex:1;padding:11px;border-radius:9px;border:1px solid #b9c9bd;background:#fffaf0;color:#34484a}
+.qr-row button{border-radius:9px;padding:0 15px;background:#d9c69e;color:#253b40;font-weight:bold}
+#qr{margin:15px auto 0;background:#fff;padding:10px;width:max-content;border-radius:10px;display:none}
+#qr img{display:block}
+footer{text-align:center;color:#9aaca4;font:10px Arial,sans-serif;letter-spacing:.16em;margin-top:26px}
+.modal{position:fixed;inset:0;background:#07151ddd;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.modal.open{display:flex}
+.dialog{width:min(720px,100%);max-height:min(88vh,900px);overflow:auto;background:linear-gradient(145deg,#fffaf0,#f1e8d9);color:var(--ink);border:1px solid #d8c69e;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 25px 80px #0008;position:relative}
+.dialog h2{font-weight:normal;color:#637c6c;font-size:clamp(25px,5vw,34px);margin:0 38px 8px 0}
+.dialog .lead{color:#7c8878;line-height:1.55;margin-top:0}
+.close{position:absolute;right:15px;top:13px;border:1px solid #c9b991;background:#fff8eb;color:#536b60;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.dialog h3{font-size:17px;color:#687f70;margin:20px 0 8px}
+.dialog li{line-height:1.55;margin:5px 0}
+.recipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+.craft-grid,.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.info-card{background:#fffdf8;border:1px solid #e0d7c6;border-radius:14px;padding:14px}
+.info-card h3{margin:0 0 7px}
+.info-card p{font-size:14px;line-height:1.55;margin:0;color:#596c61}
+.film-card{background:#fffdf8;border:1px solid #e0d7c6;border-radius:14px;overflow:hidden}
+.poster{min-height:105px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#fff7e8;background:radial-gradient(circle at 50% 0%,#718c7d,#263f49 75%);font-size:24px}
+.film-card:nth-child(2n) .poster{background:radial-gradient(circle at 50% 0%,#9b795e,#3d4140 75%)}
+.film-card:nth-child(3n) .poster{background:radial-gradient(circle at 50% 0%,#8c9d9b,#354d56 75%)}
+.film-copy{padding:12px}
+.film-copy strong{display:block;color:#536d61;margin-bottom:5px}
+.film-copy p{margin:0;font-size:13px;line-height:1.45;color:#68766d}
+.section-label{font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a18455;margin:19px 0 9px}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.dialog-actions button{background:#6f8d79;color:white;border:0;border-radius:20px;padding:10px 18px;cursor:pointer}
+@media(max-width:650px){main{padding-top:18px}.grid{gap:7px}.tile{min-height:220px;padding:13px 7px 10px;border-radius:12px}.icon{font-size:27px}.task{font-size:12px}.hint{font-size:9px}.small-btn,.complete-btn{font-size:10px;padding:7px 8px}.craft-grid,.film-grid{grid-template-columns:1fr}.recipe-grid{grid-template-columns:1fr 1fr}.qr-row{flex-direction:column}.qr-row button{padding:11px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,1fr)}.tile{min-height:195px}.recipe-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true" id="snow"></div>
+<main>
+<header class="hero">
+<div class="eyebrow">a little seasonal wonder · winter edition</div>
+<h1>A little<br>winter magic</h1>
+<p class="subtitle">9 поводов почувствовать Новый год</p>
+<div class="ornament">✧ ❄ ✧</div>
+</header>
+<p class="intro">Пусть в этой зиме найдётся место маленьким чудесам. Выбирай любое задание, выполняй его и отмечай — здесь нет правил и дедлайнов, только немного волшебства для себя.</p>
+
+<section class="board-wrap" aria-label="Новогоднее бинго">
+<div class="board-title">your winter bucket list</div>
+<div class="grid" id="grid">
+<article class="tile" data-task="0"><span class="icon">🎀</span><span class="task">Сделать новогоднее украшение, как в детстве</span><span class="hint">маленькое чудо своими руками</span><div class="tile-actions"><button class="small-btn" data-open="crafts">Идеи для украшений</button><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="1"><span class="icon">⛄</span><span class="task">Слепить снеговика</span><span class="hint">с морковкой вместо носа</span><div class="tile-actions"><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="2"><span class="icon">🥕</span><span class="task">Приготовить морковный пирог с корицей</span><span class="hint">аромат зимнего уюта</span><div class="tile-actions"><button class="small-btn" data-open="recipe">Открыть рецепт</button><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="3"><span class="icon">🍷</span><span class="task">Насладиться домашним глинтвейном</span><span class="hint">пряное волшебство</span><div class="tile-actions"><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="4"><span class="icon">🕯️</span><span class="task">Устроить уютный зимний вечер</span><span class="hint">плед, тепло и время для себя</span><div class="tile-actions"><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="5"><span class="icon">🌟</span><span class="task">Отправиться на вечернюю прогулку и поискать праздничные огоньки</span><span class="hint">найди самое красивое украшение</span><div class="tile-actions"><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="6"><span class="icon">💌</span><span class="task">Написать письмо: что я хочу обязательно запомнить из этого года</span><span class="hint">сохранить самые важные моменты</span><div class="tile-actions"><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="7"><span class="icon">🎶</span><span class="task">Устроить вечер новогодней музыки</span><span class="hint">время для любимых мелодий и кино</span><div class="tile-actions"><button class="small-btn" data-open="films">Открыть кинополку</button><button class="complete-btn" type="button">Отметить</button></div></article>
+<article class="tile" data-task="8"><span class="icon">📸</span><span class="task">Сделать фотографии на память о зиме и праздниках</span><span class="hint">собрать маленькую историю зимы</span><div class="tile-actions"><button class="complete-btn" type="button">Отметить</button></div></article>
+</div>
+<div class="progress-area">
+<div class="progress-line"><span>Твоё зимнее настроение</span><strong id="count">0 из 9</strong></div>
+<div class="track" role="progressbar" aria-label="Выполнено заданий" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="bar"><div class="fill" id="fill"></div></div>
+<p class="progress-note" id="note">Каждое маленькое чудо уже считается ✧</p>
+</div>
+<div class="finish" id="finish" role="status" aria-live="polite">
+<div style="font-size:32px">❄️ ✨ 🎄</div>
+<h2>Ты создала своё маленькое чудо!</h2>
+<p>Пусть этот год останется в памяти не только большими событиями, но и маленькими счастливыми моментами: запахом корицы, огоньками гирлянд, снежными вечерами, смехом и уютом.<br><br>Желаю, чтобы в новом году было больше поводов улыбаться, больше смелости мечтать и больше времени на то, что действительно делает тебя счастливой. Пусть рядом будут любимые люди, дома всегда ждёт тепло, а жизнь не перестаёт удивлять приятными чудесами.<br><br><strong>С Новым годом! Пусть впереди будет много волшебства. ❤️</strong></p>
+</div>
+</section>
+<div class="bottom"><div class="star">✧</div><p>Пусть декабрь будет чуточку волшебнее,<br>а новый год — добрее и светлее.</p><button class="reset" id="reset" type="button">Сбросить отметки</button></div>
+<details class="qr-panel"><summary>Создать QR-код для этой страницы</summary><p>После публикации сайта вставь сюда его публичную ссылку — QR-код можно будет сохранить или распечатать.</p><div class="qr-row"><input id="url" type="url" placeholder="https://ваш-сайт.netlify.app" aria-label="Публичная ссылка на сайт"><button id="makeQr" type="button">Создать QR</button></div><div id="qr"></div><p id="qrHelp">QR-код ведёт на опубликованную страницу, а не на файл на твоём устройстве.</p></details>
+<footer>MADE WITH A LITTLE WINTER MAGIC · ♡</footer>
+</main>
+
+<div class="modal" id="recipe" role="dialog" aria-modal="true" aria-labelledby="recipeTitle">
+<div class="dialog"><button class="close" aria-label="Закрыть" data-close>×</button><h2 id="recipeTitle">Морковный пирог с корицей и орехами</h2><p class="lead">Ароматный домашний пирог с лимонной ноткой и согревающими специями.</p>
+<h3>Ингредиенты</h3><ul class="recipe-grid">
+<li>Морковь — 400 г</li><li>Растительное масло — 110 г</li><li>Яйца категории С0 — 3 шт.</li><li>Сахар — 130 г</li><li>Мука — 270 г (примерно 2 стакана по 200 мл)</li><li>Жареные грецкие орехи — 75 г</li><li>Лимон — 1 шт. (сок и цедра)</li><li>Разрыхлитель — 1,5 ч. л.</li><li>Сода — 0,5 ч. л.</li><li>Корица молотая — 1 ч. л.</li><li>Имбирь молотый — 1 ч. л.</li><li>Мускатный орех — 1 щепотка</li><li>Соль — 1 щепотка</li><li>Сахарная пудра — для подачи, по желанию</li></ul>
+<h3>Приготовление</h3><ol><li>Натри морковь на мелкой или средней тёрке. Сними цедру лимона и выжми сок.</li><li>Смешай яйца с сахаром до однородности, добавь растительное масло и лимонный сок.</li><li>Вмешай морковь, лимонную цедру и измельчённые орехи.</li><li>Отдельно соедини муку, разрыхлитель, соду, корицу, имбирь, мускатный орех и соль.</li><li>Добавь сухую смесь к жидкой и перемешай до однородности, не вымешивая слишком долго.</li><li>Переложи тесто в смазанную форму. Выпекай при 180 °C примерно 40–50 минут. Готовность проверь деревянной шпажкой.</li><li>Полностью остуди пирог и при желании посыпь сахарной пудрой.</li></ol><p class="lead">Время выпечки зависит от размера формы и особенностей духовки.</p><div class="dialog-actions"><button data-close>Закрыть рецепт</button></div></div></div>
+
+<div class="modal" id="crafts" role="dialog" aria-modal="true" aria-labelledby="craftTitle"><div class="dialog"><button class="close" aria-label="Закрыть" data-close>×</button><h2 id="craftTitle">Мастерская новогодних украшений</h2><p class="lead">Четыре идеи, чтобы добавить дому немного праздничного волшебства.</p>
+<div class="craft-grid">
+<div class="info-card"><div class="section-label">Идея 1</div><h3>❄️ Объёмные бумажные снежинки</h3><p>Сложи и вырежи несколько одинаковых бумажных элементов, склей их по центральным сгибам и расправь — получится большая ажурная снежинка для окна или стены.</p></div>
+<div class="info-card"><div class="section-label">Идея 2</div><h3>🧙 Новогодний гном</h3><p>Сделай основу из ткани или фетра, добавь высокий мягкий колпак, бороду из пряжи и круглый носик. Гномика можно поставить на полку или под ёлку.</p></div>
+<div class="info-card"><div class="section-label">Идея 3</div><h3>⭐ Украшения из солёного теста</h3><p>Смешай муку, соль и воду до плотного теста. Раскатай, вырежи звёздочки, ёлочки и сердечки, не забудь отверстие для ленты. Высуши до твёрдости, затем раскрась и укрась.</p></div>
+<div class="info-card"><div class="section-label">Идея 4</div><h3>🦌 Стоячий олень из картона</h3><p>Вырежи из плотного картона две одинаковые боковые детали оленя и прорези для соединения. Соедини детали крест-накрест, добавь рога, хвост и праздничную ленточку — фигурка сможет стоять самостоятельно.</p></div>
+</div><div class="dialog-actions"><button data-close>Вернуться к бинго</button></div></div></div>
+
+<div class="modal" id="films" role="dialog" aria-modal="true" aria-labelledby="filmsTitle"><div class="dialog"><button class="close" aria-label="Закрыть" data-close>×</button><h2 id="filmsTitle">Новогодняя кинополка</h2><p class="lead">Шесть историй для уютного вечера — четыре фильма и два мультфильма.</p>
+<div class="section-label">Фильмы</div><div class="film-grid">
+<div class="film-card"><div class="poster">✨ Чародеи</div><div class="film-copy"><strong>Чародеи · 1982</strong><p>Советская музыкальная сказка о волшебстве, любви и новогодних чудесах.</p></div></div>
+<div class="film-card"><div class="poster">🚂 Полярный экспресс</div><div class="film-copy"><strong>Полярный экспресс · 2004</strong><p>Зимнее путешествие к Северному полюсу и история о вере в чудеса.</p></div></div>
+<div class="film-card"><div class="poster">❤️ Реальная любовь</div><div class="film-copy"><strong>Реальная любовь · 2003</strong><p>Несколько переплетённых историй о любви накануне Рождества.</p></div></div>
+<div class="film-card"><div class="poster">🎄 Last Christmas</div><div class="film-copy"><strong>Last Christmas · 2019</strong><p>Романтическая история в праздничном Лондоне под музыку Джорджа Майкла.</p></div></div>
+</div>
+<div class="section-label">Мультфильмы</div><div class="film-grid">
+<div class="film-card"><div class="poster">❄️ Падал прошлогодний снег</div><div class="film-copy"><strong>Падал прошлогодний снег · 1983</strong><p>Необычная, ироничная и совершенно неповторимая советская кукольная анимация.</p></div></div>
+<div class="film-card"><div class="poster">🕯️ Клаус</div><div class="film-copy"><strong>Клаус · 2019</strong><p>Красивая рисованная рождественская история о дружбе, щедрости и доброте.</p></div></div>
+</div><div class="dialog-actions"><button data-close>Вернуться к бинго</button></div></div></div>
+
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=['✧','❄','·','✦'][i%4];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(9+Math.random()*15)+'s';f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}
+const tiles=[...document.querySelectorAll('.tile')], key='little-winter-magic-bingo-v3';
+let done=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))done=saved.filter(n=>Number.isInteger(n)&&n>=0&&n<9)}catch(e){}
+function render(){tiles.forEach((t,i)=>{const yes=done.includes(i);t.classList.toggle('done',yes);const b=t.querySelector('.complete-btn');b.textContent=yes?'Выполнено ✓':'Отметить';b.setAttribute('aria-pressed',String(yes))});const n=done.length;document.getElementById('count').textContent=n+' из 9';document.getElementById('fill').style.width=(n/9*100)+'%';document.getElementById('bar').setAttribute('aria-valuenow',n);document.getElementById('note').textContent=n===0?'Каждое маленькое чудо уже считается ✧':n<9?'Уже '+n+' маленьких чудес — так держать!':'Все девять зимних чудес собраны!';document.getElementById('finish').classList.toggle('show',n===9);try{localStorage.setItem(key,JSON.stringify(done))}catch(e){document.getElementById('note').textContent='Браузер не разрешил сохранить отметки. Проверь настройки приватности.'}}
+tiles.forEach((t,i)=>{t.querySelector('.complete-btn').addEventListener('click',()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];render()});t.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.open)))});
+function openModal(id){const m=document.getElementById(id);if(m){m.classList.add('open');document.body.style.overflow='hidden';m.querySelector('.close').focus()}}
+function closeModal(m){m.classList.remove('open');if(!document.querySelector('.modal.open'))document.body.style.overflow=''}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.closest('.modal'))));
+document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)closeModal(m)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.modal.open');if(m)closeModal(m)}});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Сбросить все девять отметок?')){done=[];render()}});
+render();
+document.getElementById('makeQr').addEventListener('click',()=>{const v=document.getElementById('url').value.trim();const box=document.getElementById('qr');if(!/^https?:\/\//i.test(v)){document.getElementById('qrHelp').textContent='Вставь полную публичную ссылку, начинающуюся с https://';return}const img=document.createElement('img');img.alt='QR-код для сайта A little winter magic';img.width=220;img.height=220;img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(v);box.replaceChildren(img);box.style.display='block';document.getElementById('qrHelp').textContent='Нажми и удерживай QR-код, чтобы сохранить изображение.'});
+</script>
+</body>
+</html>
